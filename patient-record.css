@@ -1,0 +1,85 @@
+.patient-profile { container: patient-profile / inline-size; }
+.profile-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-block-end: 14px; }
+.profile-identity { display: flex; align-items: center; gap: 14px; min-inline-size: 0; }
+.profile-identity h1 { text-wrap: balance; }
+.profile-identity .badge { margin-block-start: 4px; }
+.profile-header .group { margin-inline-start: auto; }
+.patient-profile .record-tabs { margin-block-end: 16px; }
+
+.profile-grid {
+  display: grid;
+  grid-template-areas: "next" "contact" "history";
+  align-items: start;
+  gap: 16px;
+}
+.profile-next { grid-area: next; }
+.profile-contact { grid-area: contact; }
+.profile-history { grid-area: history; }
+.profile-section { display: grid; gap: 12px; min-inline-size: 0; }
+.profile-section h2 { text-wrap: balance; }
+.profile-next.has-visit { border-color: #bfd4ee; background: #f4f8fd; }
+.profile-next-body { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.profile-next-info { display: grid; min-inline-size: 0; gap: 2px; }
+.profile-next-hours { color: var(--blue-text); font-size: var(--type-section); font-weight: 600; line-height: 1.25; }
+.profile-next-body .button { background: var(--paper); }
+.profile-extra { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+.profile-extra summary { cursor: pointer; color: var(--blue-text); font-weight: 600; }
+.profile-extra summary { padding-block: 4px; }
+
+.profile-contact .facts { gap: 8px; }
+.profile-contact .facts dd { font-weight: 500; }
+.profile-responsibles { display: grid; gap: 8px; border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+.profile-responsible { min-inline-size: 0; }
+.profile-responsible .small { color: var(--quiet); }
+.profile-responsible p { overflow-wrap: anywhere; }
+.profile-history .record-list > li, .profile-extra .record-list > li { padding-block: 9px; }
+.profile-history .record-list > li:first-child { padding-block-start: 2px; }
+.profile-history .record-list .entry { gap: 1px; }
+.profile-history .directory-footer { padding-block-start: 8px; margin-block-start: 0; border-block-start: 1px solid var(--line); }
+.profile-visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.profile-visit-actions .button { min-block-size: 32px; min-inline-size: 32px; color: var(--blue-text); }
+
+
+.patient-surname-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 12px; }
+.dialog .registration-fields { gap: 12px; min-inline-size: 0; }
+.registration-fields > legend { font-family: Montserrat, "Segoe UI", sans-serif; }
+.dialog .registration-choices { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.registration-choices > legend { color: var(--muted); }
+.dialog .registration-document, .dialog .registration-responsible {
+  padding: 8px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.dialog .patient-phone-field { gap: 0; min-inline-size: 0; }
+.dialog .patient-phone-field legend { margin-block-end: 4px; }
+.patient-phone-controls {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  border: 1px solid #a9bdd1;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.patient-phone-controls select, .patient-phone-controls input { min-block-size: 42px; border: 0; background: transparent; }
+.patient-phone-controls select {
+  padding-inline: 8px;
+  border-inline-end: 1px solid var(--line);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.patient-phone-controls input { border-start-start-radius: 0; border-end-start-radius: 0; }
+.patient-phone-controls :is(select, input):focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+@media (pointer: coarse) {
+  .patient-phone-controls select, .patient-phone-controls input { min-block-size: 48px; }
+}
+
+@container patient-profile (min-width: 49rem) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem); grid-template-areas: "next contact" "history contact"; }
+}
+@container patient-profile (max-width: 31rem) {
+  .profile-identity h1 { font-size: var(--type-section); }
+  .profile-header .group { margin-inline-start: 0; }
+}
+@media (pointer: coarse) {
+  .profile-visit-actions .button, .patient-profile .directory-pager .button { min-inline-size: 44px; min-block-size: 44px; }
+  .patient-profile summary { min-block-size: 44px; align-content: center; }
+}

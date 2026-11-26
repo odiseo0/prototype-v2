@@ -1,0 +1,24 @@
+.settings-layout { display: grid; align-items: start; gap: 16px; }
+.settings-navigation { display: grid; gap: 12px; min-inline-size: 0; }
+.settings-navigation .chart-section-rail { display: none; }
+.settings-content { display: grid; gap: 16px; min-inline-size: 0; }
+.settings-content .record-section { min-inline-size: 0; }
+.settings-content .toolbar, .settings-block-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px 16px; }
+.settings-block-head > div { min-inline-size: 0; flex: 1 1 14rem; }
+.settings-block-head h2, .settings-block-head p { margin: 0; }
+.settings-block-head p { margin-block-start: 4px; max-inline-size: 62ch; }
+.settings-content .record-list > li { align-items: start; }
+.settings-content .entry { flex: 1 1 12rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.settings-content .facts dd, .settings-impact-list { overflow-wrap: anywhere; }
+.settings-access-note { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sidebar); }
+.settings-weekdays { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.settings-weekdays label { display: flex; align-items: center; gap: 6px; min-block-size: 36px; }
+.settings-impact { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.settings-impact h3, .settings-impact ul { margin: 0; }
+.settings-impact-list { padding-inline-start: 20px; }
+@media (min-width: 60rem) {
+  .settings-layout { grid-template-columns: minmax(11.5rem, .3fr) minmax(0, 1fr); gap: 24px; }
+  .settings-navigation .chart-section-rail { display: block; }
+  .settings-navigation .settings-mobile-select { display: none; }
+  .settings-navigation .chart-section-button { inline-size: 100%; }
+}
